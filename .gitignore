@@ -6,4 +6,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
-data/
+data/*
+!data/basis_hourly.csv
+!data/aave_usdc_daily.csv
+!data/aave_usdc_warmup.csv
