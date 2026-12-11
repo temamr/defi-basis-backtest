@@ -288,7 +288,7 @@ def make_pdf(summary):
         ("Hyperliquid, Fees", "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees"),
         ("DeFiLlama, Aave Ethereum USDC", "https://defillama.com/yields/pool/aa70268e-4b52-42bf-a116-608b370f9501"),
         ("Fractal, исходный код и документация", "https://github.com/Logarithm-Labs/fractal-defi"),
-        ("Репозиторий проекта", "https://github.com/temamr/uniswap-hyperliquid-basis"),
+        ("Репозиторий проекта", "https://github.com/temamr/defi-basis-backtest"),
     ]:
         p(f'<a href="{url}" color="#006B62">{title}</a>', small)
 
