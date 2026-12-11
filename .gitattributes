@@ -1,0 +1,2 @@
+*.pdf binary
+results/*.csv text eol=lf
