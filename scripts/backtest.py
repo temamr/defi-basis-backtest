@@ -164,14 +164,14 @@ class Basis(BaseStrategy[BaseStrategyParams]):
         return actions
 
 
-def market(path):
-    hours = load_market_hours(path)
+def closing_quotes(path):
+    quotes = {}
     with path.open(newline="") as file:
-        last = list(csv.DictReader(file))[-1]
-    end = hours[-1].timestamp + HOUR
-    finish = MarketHour(end, end, float(last["spot_close_usdc_per_weth"]),
-                        float(last["perp_close"]), 0.0)
-    return hours, finish
+        for row in csv.DictReader(file):
+            end = datetime.fromisoformat(row["timestamp_utc"]) + HOUR
+            quotes[end] = MarketHour(end, end, float(row["spot_close_usdc_per_weth"]),
+                                     float(row["perp_close"]), 0.0)
+    return quotes
 
 
 def run_basis(hours, finish, costs, band):
@@ -282,11 +282,14 @@ def save_csv(path, rows):
 
 
 def main():
-    hours, finish = market(DATA / "basis_hourly.csv")
+    path = DATA / "basis_hourly.csv"
+    hours = load_market_hours(path)
+    closes = closing_quotes(path)
+    finish = closes[hours[-1].timestamp + HOUR]
     assert len(hours) == 2160
     cal = [h for h in hours if h.timestamp < SPLIT]
     test = [h for h in hours if h.timestamp >= SPLIT]
-    boundary = replace(test[0], funding_timestamp=SPLIT, funding_rate=0.0)
+    boundary = closes[SPLIT]
     costs = Costs()
     calibration = {}
     for band in (0.15, 0.25, 0.35):
